@@ -4,6 +4,10 @@ let fs = require('fs')
 module.exports = {
     CheckLogin: async function (req, res, next) {
         let key = req.headers.authorization;
+        if (key && key.startsWith("Bearer ")) {
+            key = key.split(" ")[1];
+        }
+        
         if (!key) {
             if (req.cookies.LOGIN_NNPTUD_S3) {
                 key = req.cookies.LOGIN_NNPTUD_S3;
